@@ -4,7 +4,9 @@ import {
   getAllMedicines,
   getParentCategories,
   getCategories,
+  snippet,
 } from "@/lib/medicines";
+import type { Medicine } from "@/types/medicine";
 
 export const metadata: Metadata = {
   title: "Catalog",
@@ -13,11 +15,23 @@ export const metadata: Metadata = {
 };
 
 type CatalogPageProps = {
-  searchParams?: { category?: string; form?: string };
+  searchParams?: { category?: string; form?: string; q?: string };
 };
 
 export default function CatalogPage({ searchParams }: CatalogPageProps) {
-  const medicines = getAllMedicines();
+  // The browser only needs what the cards and search use. Sending every
+  // field (full descriptions, specs, all photos) made this page ~585 KB.
+  const medicines: Medicine[] = getAllMedicines().map((m) => ({
+    slug: m.slug,
+    name: m.name,
+    category: m.category,
+    parentCategory: m.parentCategory,
+    composition: m.composition,
+    dosageForm: m.dosageForm,
+    brand: m.brand,
+    description: snippet(m.description, 240) || null,
+    images: m.images.slice(0, 1),
+  }));
   const parentCategories = getParentCategories();
   const forms = getCategories();
 
@@ -50,6 +64,11 @@ export default function CatalogPage({ searchParams }: CatalogPageProps) {
           parentCategories={parentCategories}
           initialParent={initialParent}
           initialSubcategory={initialSubcategory}
+          initialQuery={
+            typeof searchParams?.q === "string"
+              ? searchParams.q.slice(0, 100)
+              : ""
+          }
         />
       </div>
     </div>

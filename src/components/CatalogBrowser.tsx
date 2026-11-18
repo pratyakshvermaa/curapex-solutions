@@ -22,6 +22,7 @@ type CatalogBrowserProps = {
   parentCategories: string[];
   initialParent?: string;
   initialSubcategory?: string;
+  initialQuery?: string;
 };
 
 export default function CatalogBrowser({
@@ -29,8 +30,9 @@ export default function CatalogBrowser({
   parentCategories,
   initialParent = "All",
   initialSubcategory = "All",
+  initialQuery = "",
 }: CatalogBrowserProps) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [parent, setParent] = useState(initialParent);
   const [subcategory, setSubcategory] = useState(initialSubcategory);
 
@@ -58,6 +60,23 @@ export default function CatalogBrowser({
       setSubcategory("All");
     }
   }, [parent, subcategories, subcategory]);
+
+  // Keep the filters in the address bar so a filtered view can be shared and
+  // comes back when the visitor returns from a product page.
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      const params = new URLSearchParams();
+      if (parent !== "All") params.set("category", parent);
+      if (subcategory !== "All") params.set("form", subcategory);
+      if (query.trim()) params.set("q", query.trim());
+      const qs = params.toString();
+      const next = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
+      if (next !== `${window.location.pathname}${window.location.search}`) {
+        window.history.replaceState(null, "", next);
+      }
+    }, 300);
+    return () => window.clearTimeout(t);
+  }, [parent, subcategory, query]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

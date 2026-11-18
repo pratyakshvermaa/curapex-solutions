@@ -199,6 +199,7 @@ RULES: list[tuple[str, list[str]]] = [
             "sorafenib", "imatinib", "sunitinib", "lenalidomide", "tamoxifen",
             "letrozole", "abiraterone", "chlorambucil", "anti cancer", "anticancer",
             "borviz", "soranib", "imatib", "sutinat", "cancer",
+            "thalidomide", "thalix", "acalabrutinib", "acabrunat",
         ],
     ),
     (
@@ -234,29 +235,52 @@ RULES: list[tuple[str, list[str]]] = [
         ["thyroxine", "thyronorm", "thyrox", "thyroid", "methimazole"],
     ),
     (
-        "Insulin",
+        # Insulin products are listed with the other diabetes medicines.
+        "Anti Diabetics",
         ["insulin", "novorapid", "basalog", "apidra", "humapen", "novopen", "fiasp"],
     ),
 ]
 
 
+# Products whose keywords point the wrong way. Tenofovir is matched as an HIV
+# drug, but these two are hepatitis B products.
+OVERRIDES = {
+    "25mg-tafnat-tenofovir-alafenamide-tablet-152588": "Antiviral",
+    "300mg-tenof-tenofovir-tablet-149797": "Antiviral",
+}
+
+
 def classify_parent(m: dict) -> str:
-    blob = norm(
+    if m.get("slug") in OVERRIDES:
+        return OVERRIDES[m["slug"]]
+    # Match the product's own name and composition first. Descriptions often
+    # mention other drugs or conditions (a bortezomib leaflet mentions
+    # steroids, a sunitinib one mentions sleeping problems), so searching them
+    # first put products in the wrong category.
+    core = norm(
         " ".join(
             [
                 m.get("name") or "",
                 m.get("composition") or "",
                 m.get("brand") or "",
+            ]
+        )
+    )
+    blob = norm(
+        " ".join(
+            [
+                core,
                 m.get("indiaMartCategory") or "",
                 m.get("description") or "",
                 " ".join((m.get("specs") or {}).values()),
             ]
         )
     )
-    for parent, keywords in RULES:
-        for kw in keywords:
-            if norm(kw) in blob:
-                return parent
+    for text in (core, blob):
+        for parent, keywords in RULES:
+            for kw in keywords:
+                if norm(kw) in text:
+                    return parent
     return "General Medicines"
 
 

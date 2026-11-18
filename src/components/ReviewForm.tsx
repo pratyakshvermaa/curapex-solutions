@@ -28,6 +28,8 @@ export default function ReviewForm({
   const [ok, setOk] = useState(false);
   const [pending, setPending] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  // Spam trap: hidden from people, so only bots fill it in.
+  const [website, setWebsite] = useState("");
 
   const selectedMedicine = medicines.find((m) => m.slug === medicineSlug);
 
@@ -78,9 +80,10 @@ export default function ReviewForm({
           body,
           medicineName: selectedMedicine?.name || medicineQuery.trim() || null,
           medicineSlug: medicineSlug || null,
+          website,
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data.error || "Could not save your review.");
         return;
@@ -125,6 +128,16 @@ export default function ReviewForm({
       </div>
 
       <form className="space-y-4 px-5 py-5 md:px-6" onSubmit={onSubmit}>
+        <input
+          type="text"
+          name="website"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute -left-[9999px] h-px w-px opacity-0"
+        />
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1 flex items-center gap-1.5 text-sm text-ink-soft">

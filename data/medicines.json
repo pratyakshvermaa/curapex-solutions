@@ -90,7 +90,7 @@
       "Shelf Life": "36 months",
       "Storage": "Store Below 25°C"
     },
-    "parentCategory": "Anti Cancer"
+    "parentCategory": "Fertility"
   },
   {
     "slug": "0-2-brimonidine-tartrate-ophthalmic-solution-146430",
@@ -613,7 +613,7 @@
       "Prescription Type": "Rx Only",
       "Manufacturer": "Intas"
     },
-    "parentCategory": "General Medicines"
+    "parentCategory": "Anti Cancer"
   },
   {
     "slug": "100mg-bendit-bendamustine-hydrochloride-injection-165448",
@@ -1479,7 +1479,7 @@
       "Indication": "Multiple Myeloma",
       "Shelf Life": "36 months"
     },
-    "parentCategory": "General Medicines"
+    "parentCategory": "Anti Cancer"
   },
   {
     "slug": "100mg-vega-sildenafil-tablets-141848",
@@ -1938,7 +1938,7 @@
     "packaging": null,
     "moq": "Contact seller (Bottle)",
     "price": "₹ 93 / Bottle",
-    "description": "Methoquest 2.5 mg contains Methotrexate, widely used in cancer treatment and autoimmune disorders. It works by inhibiting cell growth, particularly rapidly dividing cells.",
+    "description": null,
     "images": [
       "/images/medicines/12-5mcg-thyrox-thyroxine-sodium-tablets-154797-1.webp",
       "/images/medicines/12-5mcg-thyrox-thyroxine-sodium-tablets-154797-2.webp",
@@ -1960,7 +1960,7 @@
       "Shelf life": "36 months",
       "Storage": "Store in cool place"
     },
-    "parentCategory": "Anti Cancer"
+    "parentCategory": "Thyroid"
   },
   {
     "slug": "12-5mg-sutinat-sunitinib-capsule-144788",
@@ -2579,7 +2579,7 @@
       "Manufacturer": "Cipla",
       "Usage": "Adult & pediatric"
     },
-    "parentCategory": "Antiviral"
+    "parentCategory": "HIV Drugs"
   },
   {
     "slug": "150mg-red-force-sildenafil-tablets-143297",
@@ -4924,7 +4924,7 @@
     "packaging": "Packaging Type: Strip; Pack Size: 10 Tablets",
     "moq": "Contact seller (Strip)",
     "price": "₹ 1,664 / Strip",
-    "description": "Acimol SP Tablets are a combination medication used for the effective management of pain, inflammation, and swelling associated with various musculoskeletal and inflammatory conditions. This formulation contains Aceclofenac, a non-steroidal anti-inflammatory drug (NSAID), and Serratiopeptidase, an enzyme known for its anti-inflammatory and healing properties.",
+    "description": null,
     "images": [
       "/images/medicines/400mg-gabanyl-nt-gabapentin-tablets-153888-1.jpg",
       "/images/medicines/400mg-gabanyl-nt-gabapentin-tablets-153888-2.webp",
@@ -4942,7 +4942,7 @@
       "Shelf Life": "36 Months",
       "Storage": "Room Temperature"
     },
-    "parentCategory": "Steroids"
+    "parentCategory": "Pain Killers"
   },
   {
     "slug": "400mg-gabasign-gabapentin-capsules-156273",
@@ -5306,7 +5306,7 @@
     "packaging": null,
     "moq": "Contact seller (Strip)",
     "price": "₹ 1,344 / Strip",
-    "description": "20mg Cabotres Cabozantinib tablets are used for the treatment of kidney cancer, liver cancer, and thyroid cancer.",
+    "description": null,
     "images": [
       "/images/medicines/4mg-ondem-ondensetron-tablet-161591-1.webp",
       "/images/medicines/4mg-ondem-ondensetron-tablet-161591-2.webp",
@@ -5691,7 +5691,7 @@
       "Usage": "Chronic Hepatitis B, HIV First Line",
       "Shelf Life": "36 months"
     },
-    "parentCategory": "Antiviral"
+    "parentCategory": "HIV Drugs"
   },
   {
     "slug": "500mg-sovihep-v-sofosbuvir-tablets-150891",
@@ -6136,7 +6136,7 @@
       "Prescription Type": "Prescription",
       "Brand": "Enclomisign"
     },
-    "parentCategory": "Steroids"
+    "parentCategory": "Fertility"
   },
   {
     "slug": "50mg-epaltat-epalrestat-tablets-130733",
@@ -7177,7 +7177,7 @@
       "Country of Origin": "Made in India",
       "Treatment": "Treat melasma"
     },
-    "parentCategory": "Steroids"
+    "parentCategory": "Skin Care"
   },
   {
     "slug": "abhiforce-fm-100mg-tab-321348",
@@ -7235,18 +7235,18 @@
       "Prescription Type": "Rx Only",
       "Manufacturer": "Intas"
     },
-    "parentCategory": "General Medicines"
+    "parentCategory": "Anti Cancer"
   },
   {
     "slug": "acarbose-glucobay-100-mg-tablets-248812",
     "name": "Acarbose Glucobay 100 Mg Tablets",
     "category": "Tablets",
-    "composition": "Acarbose (50mg) + Metformin (500mg)",
+    "composition": "Acarbose (100mg)",
     "dosageForm": "Tablets",
     "packaging": "Packaging Size: 10*10 Tablets; Packaging Type: Strip",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 100 / Stripe",
-    "description": "Glucobay M 50 Tablet is an anti-diabetic drug used to treat type 2 diabetes mellitus in adults. It helps control blood sugar levels in people with diabetes.",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 100 / Strip",
+    "description": "Glucobay 100 mg Tablet (acarbose) is an anti-diabetic drug used to treat type 2 diabetes mellitus in adults. It helps control blood sugar levels in people with diabetes.",
     "images": [
       "/images/medicines/acarbose-glucobay-100-mg-tablets-248812-1.jpg",
       "/images/medicines/acarbose-glucobay-100-mg-tablets-248812-2.png",
@@ -7255,11 +7255,11 @@
       "/images/medicines/acarbose-glucobay-100-mg-tablets-248812-5.jpg"
     ],
     "certifications": [],
-    "strength": "50 mg",
+    "strength": "100 mg",
     "indiaMartId": "2853909248812",
     "indiaMartCategory": "Acarbose Tablets",
     "specs": {
-      "Strength": "50 mg",
+      "Strength": "100 mg",
       "Prescription/Non prescription": "Prescription",
       "Usage/Application": "Personal",
       "Shelf Life": "36 months",
@@ -7290,7 +7290,7 @@
       "Prescription/Non-Prescription": "Prescription",
       "Treatment": "Used in the reduction of pain and inflammation"
     },
-    "parentCategory": "Steroids"
+    "parentCategory": "Pain Killers"
   },
   {
     "slug": "albendazole-400-mg-tablet-487797",
@@ -7527,7 +7527,7 @@
     "category": "Tablets",
     "composition": null,
     "dosageForm": "Tablet",
-    "packaging": "Packaging Size: 10X10 Tablets; Packaging Type: Stripe",
+    "packaging": "Packaging Size: 10X10 Tablets; Packaging Type: Strip",
     "moq": "Contact seller (Box)",
     "price": "₹ 250 / Box",
     "description": "How to use Asprito TabletTake this medicine in the dose and duration as advised by your doctor. Swallow it as a whole. Do not chew, crush or break it. Asprito 5 Tablet may be taken with or without food, but it is better to take it at a fixed time.How Asprito Tablet worksAsprito 5 Tablet is an atypical antipsychotic. It works by changing the action of certain chemical messengers in the brain that affect thoughts.",
@@ -7609,7 +7609,7 @@
   },
   {
     "slug": "azithromycin-500-mg-tablets-093662",
-    "name": "Azithromycin 500 Mg Tablets",
+    "name": "Azithromycin 500 Mg Tablets (1x10)",
     "category": "Tablets",
     "composition": "Azithromycin Tablets Ip",
     "dosageForm": "Tablet",
@@ -7636,13 +7636,13 @@
   },
   {
     "slug": "azithromycin-500-mg-tablets-130488",
-    "name": "Azithromycin 500 Mg Tablets",
+    "name": "Azithromycin 500 Mg Tablets (10x10)",
     "category": "Tablets",
     "composition": null,
     "dosageForm": "Tablet",
     "packaging": "Packaging Type: Box; Pack Size: 10*10 Tablets",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 100 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 100 / Strip",
     "description": "Azithromycin is used to treat a wide variety of bacterial infections. It is a macrolide-type antibiotic. It works by stopping the growth of bacteria.This medication will not work for viral infections (such as common cold, flu). Unnecessary use or misuse of any antibiotic can lead to its decreased effectiveness.",
     "images": [
       "/images/medicines/azithromycin-500-mg-tablets-130488-1.jpeg",
@@ -7849,7 +7849,7 @@
       "Usage/Application": "Hospital",
       "Brand Name": "Bortemib"
     },
-    "parentCategory": "Steroids"
+    "parentCategory": "Anti Cancer"
   },
   {
     "slug": "bortenat-2mg-injection-690812",
@@ -7912,7 +7912,7 @@
       "Usage/Application": "Hospital",
       "Brand Name": "Bortero 2mg"
     },
-    "parentCategory": "Steroids"
+    "parentCategory": "Anti Cancer"
   },
   {
     "slug": "bortezest-2mg-bortezomib-injection-535797",
@@ -7945,7 +7945,7 @@
       "Country of Origin": "India",
       "Manufacturer": "ZEE LABORATORIES LTD"
     },
-    "parentCategory": "Steroids"
+    "parentCategory": "Anti Cancer"
   },
   {
     "slug": "1-mg-bortrac-injection-ip-868088",
@@ -8152,7 +8152,7 @@
       "Usage": "Multiple Myeloma",
       "Storage Temp": "2–8°C"
     },
-    "parentCategory": "Steroids"
+    "parentCategory": "Anti Cancer"
   },
   {
     "slug": "borviz-2mg-bortezomib-118573",
@@ -8244,8 +8244,8 @@
     "composition": "Buspiron Hydrochloride Tabelts Ip",
     "dosageForm": "Tablet",
     "packaging": "Packaging Size: 10 Tablets; Packaging Type: Box",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 105 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 105 / Strip",
     "description": "Buspin 10 Tablet  contains Buspirone which belongs to a group of medicines called Anxiolytics. It is used in the short-term management of anxiety disorders and relief in the symptoms of anxiety. Anxiety is defined as excessive worry and fear about everyday situations.",
     "images": [
       "/images/medicines/buspin-10-tablet-234012-1.jpeg",
@@ -8269,7 +8269,7 @@
     "category": "Tablets",
     "composition": null,
     "dosageForm": "Tablet",
-    "packaging": "Packaging Size: 20x10 Tablets; Packaging Type: Stripe",
+    "packaging": "Packaging Size: 20x10 Tablets; Packaging Type: Strip",
     "moq": "Contact seller (Strip)",
     "price": "₹ 66 / Strip",
     "description": "How to use Buspin TabletTake this medicine in the dose and duration as advised by your doctor. Swallow it as a whole. Do not chew, crush or break it. Buspin 5mg Tablet may be taken with or without food, but it is better to take it at a fixed time.How Buspin Tablet worksBuspin 5mg Tablet works by modulating the action of serotonin, a chemical messenger of the brain that affects thoughts and mood.",
@@ -8383,8 +8383,8 @@
     "composition": "Sildenafil Citrate Tablets",
     "dosageForm": "Tablet",
     "packaging": "Pack Size: 10 Tablets",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 255 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 255 / Strip",
     "description": "Retain the tablets in their original packaging and store them at an ambient temperature.\n\nThese pills should be stored away from sources of high moisture and heat.\n\nKeep them at a safe distance from the children.\n\nDispose of the expired tablets as per your local waste collection department’s instructions. It is necessary to avoid accidental consumption.",
     "images": [
       "/images/medicines/cenforce-fm-tablets-034362-1.jpeg",
@@ -8496,8 +8496,8 @@
     "composition": "Clomiphene Citrate Tablet",
     "dosageForm": "Tablet",
     "packaging": "Packaging Size: 10*10; Packaging Type: Box",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 150 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 150 / Strip",
     "description": "Clomiphene Citrate Tablet Clofi 100 Mg promotes the release of a healthy, mature egg and aids in the correct development of an egg in a woman's ovary (the female reproductive organ). This improves the likelihood of a successful pregnancy while aiding in the treatment of female infertility.",
     "images": [
       "/images/medicines/clomiphene-citrate-100-mg-tablet-231073-1.jpg",
@@ -8525,8 +8525,8 @@
     "composition": null,
     "dosageForm": "Tablet",
     "packaging": "Packaging Size: box; Packaging Type: Box",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 250 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 250 / Strip",
     "description": "HOW TO USE FERTYL-M TABLETTake this medicine in the dose and duration as advised by your doctor. Swallow it as a whole. Do not chew, crush or break it. Fertyl-M Tablet may be taken with or without food, but it is better to take it at a fixed time.HOW FERTYL-M TABLET WORKSFertyl-M Tablet increases the release of two hormones: follicle-stimulating hormone (FSH) and luteinizing hormone (LH). In females, the increased FSH and LH levels stimulate the growth and maturation of eggs (ovarian follicles), ultimately leading to ovulation. In males, these hormones play a crucial role in stimulating the testes to produce more testosterone and enhance sperm production. Production of good sperm and ovulation is crucial for fertility.",
     "images": [
       "/images/medicines/clomiphene-citrate-fertyl-50mg-890588-1.jpg",
@@ -8543,7 +8543,7 @@
       "Shelf Life": "24 months",
       "Country of Origin": "Made in India"
     },
-    "parentCategory": "Steroids"
+    "parentCategory": "Fertility"
   },
   {
     "slug": "clopilet-a-150-mg-tablet-250288",
@@ -8714,7 +8714,7 @@
       "Usage": "To relieve pain from arthritis in certain joints",
       "Prescription/Non-Prescription": "Non Prescription"
     },
-    "parentCategory": "Steroids"
+    "parentCategory": "Pain Killers"
   },
   {
     "slug": "duovir-e-kit-tablet-152830",
@@ -8951,8 +8951,8 @@
     "composition": "Finasteride Tablets IP",
     "dosageForm": "Tablet",
     "packaging": "Packaging Size: 1*15 Tablets; Packaging Type: Strips",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 87 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 87 / Strip",
     "description": "Finast 5mg Tablet helps in shrinkage of an enlarged prostate, where finasteride works by blocking the production of a stress hormone called dihydrotestosterone in the body that causes prostate enlargement. As a result, it reduces the size of prostate, prevents further growth, and improves urine flow.",
     "images": [
       "/images/medicines/finast-5mg-tablet-232630-1.jpg",
@@ -9028,7 +9028,7 @@
       "Manufacturer": "Bharat Serums And Vaccines",
       "Treatment": "Treatment of infertility in women"
     },
-    "parentCategory": "Steroids"
+    "parentCategory": "Fertility"
   },
   {
     "slug": "hucog-5000-hp-injection-133648",
@@ -9183,7 +9183,7 @@
     "category": "Capsules",
     "composition": "Itraconazole Capsules",
     "dosageForm": "Tablet",
-    "packaging": "Packaging Size: 100 Tablets; Packaging Type: Stripe",
+    "packaging": "Packaging Size: 100 Tablets; Packaging Type: Strip",
     "moq": "Contact seller (Box)",
     "price": "₹ 250 / Box",
     "description": "How to use Reditra TabletTake this medicine in the dose and duration as advised by your doctor. Swallow it as a whole. Do not chew, crush or break it. Reditra 200mg Tablet is to be taken with food.How Reditra Tablet worksReditra 200mg Tablet is an antifungal medication. It kills fungi by destroying the fungal cell membrane. This treats your skin infection.",
@@ -9265,9 +9265,9 @@
     "category": "Tablets",
     "composition": "Vildagliptin Tablets",
     "dosageForm": "Tablets",
-    "packaging": "Packaging Size: 2x14; Packaging Type: Stripe",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 450 / Stripe",
+    "packaging": "Packaging Size: 2x14; Packaging Type: Strip",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 450 / Strip",
     "description": "Jalra 50mg Tablet is a medicine used to treat type 2 diabetes mellitus. It is used together with a healthy diet and regular exercise to control blood sugar levels. This helps to prevent serious complications of diabetes like kidney damage and blindness.",
     "images": [
       "/images/medicines/jalra-50mg-tablets-250133-1.jpg",
@@ -9522,8 +9522,8 @@
     "composition": "Letrozole Tablets USP",
     "dosageForm": "Tablet",
     "packaging": null,
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 101 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 101 / Strip",
     "description": "FEMPRO 2.5MG contains Letrozole which belongs to the group of medicines called Hormonal Chemotherapeutic agents. It is used to treat and prevent breast cancer in postmenopausal women. It can be given either as an initial therapy or following therapy with other medicines such as tamoxifen.",
     "images": [
       "/images/medicines/letrozole-letroz-2-5mg-tablet-239562-1.jpeg",
@@ -9574,8 +9574,8 @@
     "composition": "Levofloxacin Tablets IP",
     "dosageForm": "Tablet",
     "packaging": "Packaging Size: 1*10 Tablets; Packaging Type: Strip",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 82 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 82 / Strip",
     "description": "Used to treat a variety of bacterial infections\n\nLevoflox 500 Tablet is an antibiotic, used in the treatment of bacterial infections. It is also used in treating infections of the urinary tract, nose, throat, skin and lungs (pneumonia). It cures the infection by stopping the further growth of the causative microorganisms.\n\nLevoflox 500 Tablet should be used in the dose and duration as advised by your doctor. It may be taken with or without food, preferably at a fixed time. Avoid skipping any doses and finish the full course of treatment even if you feel better. Do not take a double dose to make up for a missed dose. Simply take the next dose as planned.\n\nYou may have a headache, dizziness, nausea, and constipation as side effects of this medicine. These are usually temporary and resolve on its own, but please consult your doctor if it bothers you or persists for a longer duration. Diarrhea may also occur as a side effect but should stop when your course is complete. Inform your doctor if it does not stop or if you find blood in your stools.",
     "images": [
       "/images/medicines/levofloxacin-500-mg-tablet-836012-1.png"
@@ -9598,9 +9598,9 @@
     "category": "Tablets",
     "composition": "Levofloxacian Tablets IP",
     "dosageForm": "Tablet",
-    "packaging": "Packaging Size: 10X10; Packaging Type: Stripe",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 100 / Stripe",
+    "packaging": "Packaging Size: 10X10; Packaging Type: Strip",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 100 / Strip",
     "description": "Product introductionLevoflox 500 Tablet is an antibiotic, used in the treatment of bacterial infections. It is also used in treating infections of the urinary tract, nose, throat, skin and lungs (pneumonia). It cures the infection by stopping the further growth of the causative microorganisms.",
     "images": [
       "/images/medicines/levofloxacin-500-mg-tablet-255288-1.jpg",
@@ -9720,8 +9720,8 @@
     "composition": "Metformin Hydrochloride Tablets",
     "dosageForm": "Tablet",
     "packaging": "Packaging Size: 1x20",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 200 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 200 / Strip",
     "description": "Uses of Metfor 500 MG <br />Metfor 500 tablet is used for type 2 diabetes mellitus (‘non-insulin-dependent diabetes’) when diet and exercise have not been able to control your blood glucose levels.<br /><br />Contraindications of Metfor 500 MG <ul><li>If you are allergic to metformin or any other ingredients of Metfor 500 tablet .</li><li>If you have problems with your liver or kidney.</li><li>If you are an alcoholic (you daily consume alcohol in excess).</li><li>If you have uncontrolled diabetes.</li><li>If you have any heart problems or if you recently had a heart attack.</li><li>If you have a severe infection of the lung or kidney. Infections can increase the risk of lactic acidosis.<br /><br />Side effects of Metfor 500 MG <ul><li>Nausea</li><li>Vomiting</li><li>Diarrhoea</li><li>Stomach pain</li><li>Taste disturbance</li><li>Loss of appetite</li></ul></li></ul>",
     "images": [
       "/images/medicines/metfor-500-mg-tablets-417397-1.jpg",
@@ -9832,8 +9832,8 @@
     "composition": "Repaglinide",
     "dosageForm": "Tablets",
     "packaging": "Packaging Size: 10x3; Packaging Type: Box",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 500 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 500 / Strip",
     "description": "HOW TO USE NOVONORM TABLETTake this medicine in the dose and duration as advised by your doctor. Swallow it as a whole. Do not chew, crush or break it. Novonorm 2mg Tablet is to be taken empty stomach.HOW NOVONORM TABLET WORKSNovonorm 2mg Tablet is an anti-diabetic medication. It increases the amount of insulin released by the pancreas which prevents blood glucose from rising very high after meals.",
     "images": [
       "/images/medicines/novonorm-2-mg-tablet-248955-1.jpeg"
@@ -9888,8 +9888,8 @@
     "composition": "Levonorgestrel and Ethinyloestradiol Tablets IP",
     "dosageForm": "Tablet",
     "packaging": "Packaging Type: Strip; Pack Size: 1*21",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 90 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 90 / Strip",
     "description": "Ovral L Tablet is a Tablet manufactured by Pfizer Ltd. It is commonly used for the diagnosis or treatment of Oral contraception, painful menstruation, recurrent miscarriage, avoid pregnancy. It has some side effects such as Rising bp, benign carcinoma, lipid disorders, blocking blood vessels.",
     "images": [
       "/images/medicines/ovral-l-tablet-246455-1.jpg",
@@ -9968,8 +9968,8 @@
     "composition": "Prazosin Tablets",
     "dosageForm": "Tablet",
     "packaging": "Packaging Size: 1*10",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 150 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 150 / Strip",
     "description": "Treatment of Hypertension (high blood pressure) Treatment of Heart failure Treatment of Benign prost",
     "images": [
       "/images/medicines/prazopress-1mg-tablet-254191-1.jpg"
@@ -9998,8 +9998,8 @@
     "composition": "Prazosin Hydrochloride OPS Tablets",
     "dosageForm": "Tablet",
     "packaging": "Packaging Size: 5x30; Packaging Type: Box",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 121 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 121 / Strip",
     "description": "Treatment of Hypertension (high blood pressure) Treatment of Heart failure Treatment of Benign prost",
     "images": [
       "/images/medicines/prazopress-xl-5mg-tablets-130755-1.jpeg",
@@ -10088,8 +10088,8 @@
     "composition": "Quetiapine Fumarate SR Tablets",
     "dosageForm": "Tablets",
     "packaging": null,
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 120 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 120 / Strip",
     "description": "How to use Qutan Tablet PRUse it as advised by your doctor or check the label for directions before use. Qutan SR 100 Tablet may be taken with or without food, but it is better to take it at a fixed time.How Qutan Tablet PR worksQutan SR 100 Tablet is an atypical antipsychotic. It works by modulating the action of certain chemical messengers in the brain that affect thoughts.",
     "images": [
       "/images/medicines/quetiapine-fumarate-sr-tablets-234155-1.jpg",
@@ -10350,8 +10350,8 @@
     "composition": "Sitagliptin (50mg) + Metformin (500mg)",
     "dosageForm": "Tablets",
     "packaging": "Packaging Size: 1*10 Tablets; Packaging Type: Box",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 86 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 86 / Strip",
     "description": "Sitagliptin Metformin Istamet Tablet is a combination of Metformin and Sitagliptin which belongs to the group of medicines called Antidiabetic agents. It is used to control blood sugar levels in patients with Type II diabetes mellitus along with proper diet and exercise.",
     "images": [
       "/images/medicines/sitagliptin-metformin-istamet-tablet-249312-1.jpg",
@@ -10378,8 +10378,8 @@
     "composition": "Orlistat Capsules USP",
     "dosageForm": "Capsule",
     "packaging": "Pack Size: 10*10 Capsules",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 320 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 320 / Strip",
     "description": "Slimtop Orlistat 120mg Capsule is a medicine used in the treatment of obesity  It helps the body in blocking the absorption of fats from the small intestines and stomach",
     "images": [
       "/images/medicines/slimtop-orlistat-120mg-capsule-910112-1.jpg",
@@ -10436,8 +10436,8 @@
     "composition": "Solifenacin Succinate Tablet",
     "dosageForm": "Tablet",
     "packaging": "Packaging Size: 3*10 Tablets",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 230 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 230 / Strip",
     "description": "HOW TO USE SOLITEN TABLETTake this medicine in the dose and duration as advised by your doctor. Swallow it as a whole. Do not chew, crush or break it. Soliten 5mg Tablet may be taken with or without food, but it is better to take it at a fixed time.HOW SOLITEN TABLET WORKSSoliten 5mg Tablet is an antimuscarinic. It works by relaxing muscles of the urinary bladder to prevent frequent, urgent or uncontrolled urination.",
     "images": [
       "/images/medicines/solifenacin-succinate-5-mg-tablet-129997-1.jpeg",
@@ -10494,7 +10494,7 @@
     "category": "Tablets",
     "composition": null,
     "dosageForm": "Tablet",
-    "packaging": "Packaging Size: 4 Tablets; Packaging Type: Stripe",
+    "packaging": "Packaging Size: 4 Tablets; Packaging Type: Strip",
     "moq": "Contact seller (Strip)",
     "price": "₹ 250 / Strip",
     "description": "Suhagra 100 Tablet is a prescription medicine used to treat erectile dysfunction (impotence) in men. It works by increasing blood flow to the penis. This helps men to get or maintain an erection. It belongs to a group of medicines known as phosphodiesterase type 5 (PDE 5) inhibitors.\n\nSuhagra 100 Tablet may be taken on an empty stomach or with a meal. It should be strictly taken as advised by your doctor. You should take about 1 hour before you plan to have sex. The amount of time it takes to work varies from person to person, but it normally takes between 30 minutes and 1 hour. This medicine will only help you to get an erection if you are sexually stimulated. However, you should not take this medicine if you do not have erectile dysfunction. It should not be taken more than once a day.\n\nThe most common side effects of this medicine are flushing (sense of warmth), headache, dizziness, blurred vision, muscle pain, stomach upset, and rash. Talk to your doctor if any of the side effects bother you or do not go away. They may be able to help by changing the dosage or prescribing you an alternate medicine.\n\nSuhagra 100 Tablet is not intended for use by women and men should avoid using any other medicines to treat impotence without talking to a doctor first. It can be dangerous to take it along with medicines called nitrates (often given for chest pain or angina). Do not take this medicine if you have severe heart or liver problems, have recently had a stroke or heart attack or if you have low blood pressure. Let your doctor know if you suffer from these or any other health problems before taking it. You should not drive if this medicine makes you feel dizzy. Avoid drinking alcohol while taking this medicine as it increases the chances of side effects.",
@@ -10540,7 +10540,7 @@
       "Country of Origin": "Made in India",
       "Strength": "25 mg"
     },
-    "parentCategory": "Sleeping Pills"
+    "parentCategory": "Anti Cancer"
   },
   {
     "slug": "super-vidalista-80-mg-tablets-254330",
@@ -10578,7 +10578,7 @@
     "packaging": "Packaging Type: Strips; Pack Size: 1*10 Tablets",
     "moq": "Contact seller (Strip)",
     "price": "₹ 250 / Strip",
-    "description": "Vidalista tablet is used for the treatment of erectile dysfunction and benign prostate hyperplasia (BPH) in men. It contains tadalafil as its active ingredient. This medication works by increasing blood flow to the male genital organ, the penis, and, along with sexual stimulation, helps to achieve the desired erection. Take this medicine according to your doctor's advised dose and duration. You can take this medicine with or without food.\n\nThe most common side effects of this medicine include flushing, headache, blurred vision, muscle pain, upset stomach, nausea, back pain, and respiratory tract infections. Consult your doctor if the side effects are troublesome or persist.\n\nVidalista tablet can be dangerous to take alongside medicines known as nitrates (often prescribed for chest pain). Do not take this medicine if you have severe heart or liver problems, if you have recently had a stroke or heart attack, or if you suffer from low blood pressure. Inform your doctor if you have any of these or other health issues before taking it.Vidalista tablet is used for the treatment of erectile dysfunction and benign prostate hyperplasia (BPH) in men. It contains tadalafil as its active ingredient. This medication works by increasing blood flow to the male genital organ, the penis, and, along with sexual stimulation, helps to achieve the desired erection. Take this medicine according to your doctor's advised dose and duration. You can take this medicine with or without food.\n\nThe most common side effects of this medicine include flushing, headache, blurred vision, muscle pain, upset stomach, nausea, back pain, and respiratory tract infections. Consult your doctor if the side effects are troublesome or persist.\n\nVidalista tablet can be dangerous to take alongside medicines known as nitrates (often prescribed for chest pain). Do not take this medicine if you have severe heart or liver problems, if you have recently had a stroke or heart attack, or if you suffer from low blood pressure. Inform your doctor if you have any of these or other health issues before taking it.",
+    "description": null,
     "images": [
       "/images/medicines/super-vilitra-vardenafil-dapoxetine-254530-1.jpg",
       "/images/medicines/super-vilitra-vardenafil-dapoxetine-254530-2.jpeg",
@@ -10630,8 +10630,8 @@
     "composition": "Olisat Capsule USP",
     "dosageForm": "Tablet",
     "packaging": "Pack Size: 1*10 Capsules",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 150 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 150 / Strip",
     "description": "Olisat 60 Capsule is a medicine used in the treatment of obesity. It helps the body in blocking the absorption of fats from the small intestines and stomach. This way it can help reduce calorie intake and weight loss over time.",
     "images": [
       "/images/medicines/olisat-60-capsule-245855-1.jpg",
@@ -10659,8 +10659,8 @@
     "composition": "Tadalafil 10 mg",
     "dosageForm": "Tablets",
     "packaging": "Packaging Type: Strip; Pack Size: 1*10 Tablets",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 550 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 550 / Strip",
     "description": "Tadaflo 5 Tablet has two main uses. The most common is to treat erectile dysfunction in men. It increases blood flow to the penis to help men get an erection. It is also used in the treatment of benign prostate hyperplasia (BPH).",
     "images": [
       "/images/medicines/tadaflo-tadafill-tablets-248630-1.png",
@@ -10775,8 +10775,8 @@
     "composition": "Tamsulosin Hydrochloride Modified Release Tablets",
     "dosageForm": "Tablet",
     "packaging": "Packaging Size: 10*10 Tablets; Packaging Type: Strips",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 402 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 402 / Strip",
     "description": "Tamsulosin is used in men to treat the symptoms of an enlarged prostate (benign prostatic hyperplasia or BPH) which include difficulty urinating (hesitation, dribbling, weak stream, and incomplete bladder emptying), painful urination, and urinary frequency and urgency.",
     "images": [
       "/images/medicines/tamsulosin-hydrochloride-modified-release-tablets-131291-1.jpg",
@@ -10908,7 +10908,7 @@
       "Usage/Application": "It is used to treat low testosterone levels or as hormone therapy",
       "Country of Origin": "Made in India"
     },
-    "parentCategory": "ED Medicines"
+    "parentCategory": "Steroids"
   },
   {
     "slug": "testosterone-250mg-injection-790791",
@@ -10932,7 +10932,7 @@
     "specs": {
       "Strength": "250 mg"
     },
-    "parentCategory": "ED Medicines"
+    "parentCategory": "Steroids"
   },
   {
     "slug": "testosterone-enanthate-injection-554062",
@@ -11052,8 +11052,8 @@
     "composition": "Tofisopam Tablets JP",
     "dosageForm": "Tablet",
     "packaging": "Packaging Size: 10*10; Packaging Type: Strip",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 403 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 403 / Strip",
     "description": "Tofisopam 50mg Tablet  of depression. Tofisopam is a benzodiazepine. It works by increasing the action of a chemical messenger (GABA) which suppresses the abnormal and excessive activity of the nerve cells in the brain",
     "images": [
       "/images/medicines/tofisopam-50mg-tablet-132273-1.jpeg",
@@ -11276,7 +11276,7 @@
       "Shelf Life": "36 months",
       "Prescription Type": "Prescription"
     },
-    "parentCategory": "Antiviral"
+    "parentCategory": "HIV Drugs"
   },
   {
     "slug": "venlor-xr-150-capsule-233473",
@@ -11285,8 +11285,8 @@
     "composition": "Venlafaxine Capsules",
     "dosageForm": "Capsule",
     "packaging": "Packaging Size: 10*10 Tablets",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 95 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 95 / Strip",
     "description": "Venlor-XR 150 Capsule contains Venlafaxine which belongs to the group of medicines called Antidepressants. It is used in adults to treat depression, anxiety disorders and panic attacks (fear).",
     "images": [
       "/images/medicines/venlor-xr-150-capsule-233473-1.jpg",
@@ -11420,7 +11420,7 @@
     "category": "Tablets",
     "composition": null,
     "dosageForm": "Tablet",
-    "packaging": "Pack Type: Stripe; Pack Size: 1*4 Tablets",
+    "packaging": "Pack Type: Strip; Pack Size: 1*4 Tablets",
     "moq": "Contact seller (Strip)",
     "price": "₹ 250 / Strip",
     "description": "Vigore 100 Red Tablet is a prescription medicine used to treat erectile dysfunction (impotence) in men. It works by increasing blood flow to the penis. This helps men to get or maintain an erection. It belongs to a group of medicines known as phosphodiesterase type 5 (PDE 5) inhibitors.\n\nVigore 100 Red Tablet may be taken on an empty stomach or with a meal. It should be strictly taken as advised by your doctor. You should take about 1 hour before you plan to have sex. The amount of time it takes to work varies from person to person, but it normally takes between 30 minutes and 1 hour. This medicine will only help you to get an erection if you are sexually stimulated. However, you should not take this medicine if you do not have erectile dysfunction. It should not be taken more than once a day.\n\nThe most common side effects of this medicine are flushing (sense of warmth), headache, dizziness, blurred vision, muscle pain, stomach upset, and rash. Talk to your doctor if any of the side effects bother you or do not go away. They may be able to help by changing the dosage or prescribing you an alternate medicine.\n\nVigore 100 Red Tablet is not intended for use by women and men should avoid using any other medicines to treat impotence without talking to a doctor first. It can be dangerous to take it along with medicines called nitrates (often given for chest pain or angina). Do not take this medicine if you have severe heart or liver problems, have recently had a stroke or heart attack or if you have low blood pressure. Let your doctor know if you suffer from these or any other health problems before taking it. You should not drive if this medicine makes you feel dizzy. Avoid drinking alcohol while taking this medicine as it increases the chances of side effects.",
@@ -11643,8 +11643,8 @@
     "composition": "Ethinyl Estradiol (0.03mg) + Drospirenone (3mg)",
     "dosageForm": "Tablet",
     "packaging": null,
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 88 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 88 / Strip",
     "description": "Yasmin is a contraceptive pill and is used to prevent pregnancy. Each film-coated light yellow tablet contains a small amount of two different female hormones, namely drospirenone and ethinylestradiol. Contraceptive pills that contain two hormones are called �combination� pills.",
     "images": [
       "/images/medicines/yasmin-1-mg-tablet-246188-1.jpg",
@@ -11703,8 +11703,8 @@
     "composition": "Zopiclone Tablet",
     "dosageForm": "Tablet",
     "packaging": "Packaging Size: 10*14 Tablets",
-    "moq": "Contact seller (Stripe)",
-    "price": "₹ 1,500 / Stripe",
+    "moq": "Contact seller (Strip)",
+    "price": "₹ 1,500 / Strip",
     "description": "Zopiclone 7.5mg Tablet is used in the treatment of insomnia.How Zopiclone worksZopiclone is a nonbenzodiazepine hypnotic. It has hypnotic and anxiolytic properties. It works by regulating the GABA receptor, thus relaxes the nerves and brain. This is how it helps you to fall asleep.Common side effects of ZopicloneTaste change, Drowsiness, Headache, Fatigue, Xerostomia<br />",
     "images": [
       "/images/medicines/zopiclone-7-5mg-tablet-378555-1.jpeg",

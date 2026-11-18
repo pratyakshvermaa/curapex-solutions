@@ -79,6 +79,7 @@ export default function HeroSection({
 
     const onScroll = () => {
       targetY.current = readScrollY();
+      kick();
       if (cueRaf.current) return;
       cueRaf.current = requestAnimationFrame(() => {
         cueRaf.current = 0;
@@ -133,7 +134,17 @@ export default function HeroSection({
         pharmaRef.current.style.opacity = String(Math.max(0.2, 1 - p * 0.65));
       }
 
+      // Stop once everything has settled; the next scroll starts it again.
+      // Running every frame forever kept the CPU busy on an idle page.
+      if (entrance.current === 1 && currentY.current === targetY.current) {
+        rafRef.current = 0;
+        return;
+      }
       rafRef.current = requestAnimationFrame(tick);
+    };
+
+    const kick = () => {
+      if (!rafRef.current) rafRef.current = requestAnimationFrame(tick);
     };
 
     onScroll();
@@ -152,7 +163,7 @@ export default function HeroSection({
     };
     bindLenis();
 
-    rafRef.current = requestAnimationFrame(tick);
+    kick();
 
     // One-time opacity settle for decorative layers (avoids per-frame opacity writes)
     if (farRef.current) farRef.current.style.opacity = "1";
@@ -168,6 +179,7 @@ export default function HeroSection({
       window.removeEventListener("scroll", onScroll);
       lenis?.off("scroll", onScroll);
       cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
       cancelAnimationFrame(cueRaf.current);
       window.clearTimeout(safety);
     };

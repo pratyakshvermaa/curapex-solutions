@@ -292,7 +292,7 @@ function iconSvg(children: ReactNode, className = "h-3.5 w-3.5") {
 
 function categoryIcon(name: string): ReactNode {
   const key = name.toLowerCase();
-  if (key.includes("ed") || key.includes("erectile")) return iconSvg(<path d="M19.5 12.5c1.5-1.6 1.5-4.2-.2-5.8a3.9 3.9 0 00-5.3.3L12 9l-1.9-2a3.9 3.9 0 00-5.4-.2c-1.7 1.6-1.7 4.2-.1 5.8L12 20l7.5-7.5z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />);
+  if (key.includes("ed medicine") || key.includes("erectile")) return iconSvg(<path d="M19.5 12.5c1.5-1.6 1.5-4.2-.2-5.8a3.9 3.9 0 00-5.3.3L12 9l-1.9-2a3.9 3.9 0 00-5.4-.2c-1.7 1.6-1.7 4.2-.1 5.8L12 20l7.5-7.5z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />);
   if (key.includes("pain")) return iconSvg(<path d="M13 2L5 14h6l-1 8 9-13h-6l0-7z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />);
   if (key.includes("cancer")) return iconSvg(<path d="M12 3l8 3.5v5.2c0 5-3.4 8.5-8 9.8-4.6-1.3-8-4.8-8-9.8V6.5L12 3z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />);
   if (key.includes("diabet")) return <DropletIcon />;

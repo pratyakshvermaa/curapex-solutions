@@ -6,6 +6,7 @@ import {
   REVIEWS_TAG,
 } from "@/lib/reviews-store";
 import { computeReviewStats, titleForRating } from "@/lib/reviews";
+import { getMedicineBySlug } from "@/lib/medicines";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,6 +20,44 @@ function sanitizeText(text: string, max = 200): string {
   return text.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").slice(0, max);
 }
 
+/**
+ * Best-effort throttle: at most RATE_LIMIT reviews per address per window.
+ * It lives in this server instance's memory, so it slows casual spam rather
+ * than guaranteeing a hard limit across all of Vercel's instances.
+ */
+const RATE_LIMIT = 3;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const recentPosts = new Map<string, number[]>();
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const times = (recentPosts.get(ip) || []).filter(
+    (t) => now - t < RATE_WINDOW_MS
+  );
+  if (times.length >= RATE_LIMIT) {
+    recentPosts.set(ip, times);
+    return true;
+  }
+  times.push(now);
+  recentPosts.set(ip, times);
+  if (recentPosts.size > 5000) {
+    // Drop the oldest entries so the map can't grow without bound.
+    for (const key of Array.from(recentPosts.keys()).slice(0, 1000)) {
+      recentPosts.delete(key);
+    }
+  }
+  return false;
+}
+
+function clientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  return (
+    forwarded?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "unknown"
+  );
+}
+
 export async function GET() {
   const reviews = await getAllReviews();
   const stats = computeReviewStats(reviews);
@@ -26,15 +65,37 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  let body: Record<string, unknown>;
   try {
-    const body = await request.json();
+    const parsed = await request.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("not an object");
+    }
+    body = parsed as Record<string, unknown>;
+  } catch {
+    return NextResponse.json(
+      { error: "Invalid request." },
+      { status: 400 }
+    );
+  }
+
+  // Hidden form field that people never see or fill in; bots usually do.
+  // Pretend it worked so they don't retry, but save nothing.
+  if (String(body.website || "").trim()) {
+    return NextResponse.json({ ok: true });
+  }
+
+  try {
     const rating = Number(body.rating);
     const rawText = String(body.body || "").trim();
     const text = sanitizeText(rawText, 1200);
     const name = sanitizeText(String(body.name || "").trim());
     const location = sanitizeText(String(body.location || "").trim());
-    const medicineName = sanitizeText(String(body.medicineName || "").trim());
-    const medicineSlug = sanitizeText(String(body.medicineSlug || "").trim());
+    // Reviews must be tagged with a real catalog product; take its name from
+    // the catalog rather than trusting the name the browser sent.
+    const medicine = getMedicineBySlug(String(body.medicineSlug || "").trim());
+    const medicineName = medicine?.name || "";
+    const medicineSlug = medicine?.slug || "";
 
     if (!name) {
       return NextResponse.json(
@@ -42,7 +103,7 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
-    if (!medicineName && !medicineSlug) {
+    if (!medicine) {
       return NextResponse.json(
         { error: "Please select a medicine." },
         { status: 400 }
@@ -64,6 +125,16 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: "Review is too long (max 1200 characters)." },
         { status: 400 }
+      );
+    }
+
+    if (rateLimited(clientIp(request))) {
+      return NextResponse.json(
+        {
+          error:
+            "You've posted several reviews in a short time. Please try again later.",
+        },
+        { status: 429 }
       );
     }
 

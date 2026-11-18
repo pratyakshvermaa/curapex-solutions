@@ -13,6 +13,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { formatUsd, inrToUsd, parseUnitPrice } from "@/lib/price";
+import { getContact } from "@/lib/trust";
 
 type EnquiryModalProps = {
   open: boolean;
@@ -244,8 +245,6 @@ const SCRAP_EMAIL_DOMAINS = new Set([
   "asdf.com",
   "abc.com",
   "xyz.com",
-  "email.com",
-  "mail.com",
   "example.com",
   "example.org",
   "fake.com",
@@ -314,7 +313,9 @@ function emailValidation(
   if (SCRAP_EMAIL_DOMAINS.has(domain)) {
     return "Disposable or fake domains are blocked. Share a work or personal email instead.";
   }
-  if (/^(\d+)\1*$/.test(local) || local.length < 2) {
+  // All-digit names are real (QQ mail, many Indian addresses); only reject
+  // one digit repeated, like 1111@gmail.com.
+  if (/^(\d)\1+$/.test(local) || local.length < 2) {
     return "That email name looks incomplete. Add your usual address.";
   }
   const tld = domain.split(".").pop() || "";
@@ -555,7 +556,12 @@ export default function EnquiryModal({
     }
     setForm((prev) => {
       const next = { ...prev, [key]: nextValue };
-      if (key === "quantity") {
+      // Keep the default message in step with the quantity, but never
+      // overwrite text the customer has written themselves.
+      const untouched =
+        prev.message.trim() === interestMessage(medicineName, prev.quantity) ||
+        !prev.message.trim();
+      if (key === "quantity" && untouched) {
         next.message = interestMessage(medicineName, nextValue);
       }
       return next;
@@ -622,7 +628,7 @@ export default function EnquiryModal({
     e.preventDefault();
     if (!validateForm()) return;
 
-    const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+    const number = getContact().whatsapp;
     if (!number) {
       setError("WhatsApp number is not configured. Please try again later.");
       return;
@@ -642,9 +648,7 @@ export default function EnquiryModal({
     e.preventDefault();
     if (!validateForm()) return;
 
-    const username = (
-      process.env.NEXT_PUBLIC_TELEGRAM_USERNAME || ""
-    ).replace(/^@/, "");
+    const username = getContact().telegram;
     if (!username) {
       setError("Telegram username is not configured. Please try again later.");
       return;
@@ -728,7 +732,10 @@ export default function EnquiryModal({
         </div>
 
         {submitted ? (
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 sm:px-6">
+          <div
+            data-lenis-prevent
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 sm:px-6"
+          >
             <div className="rounded-2xl border border-line/80 bg-surface px-4 py-5 shadow-sm">
               <div className="flex items-center gap-3">
                 <span
@@ -815,6 +822,7 @@ export default function EnquiryModal({
             {/* Scrollable fields */}
             <form
               id="enquiry-form"
+              data-lenis-prevent
               className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 pb-3 sm:space-y-3.5 sm:px-6"
               onSubmit={handleWhatsApp}
             >
@@ -879,7 +887,7 @@ export default function EnquiryModal({
                   </p>
                 ) : (
                   <p id="phone-hint" className="mt-1 text-[0.68rem] text-ink-soft/55">
-                    Digits only · includes country code for international orders
+                    Digits only · pick the country code on the left, don’t type it here
                   </p>
                 )}
               </div>
@@ -1134,7 +1142,10 @@ function CountryCodePicker({
               className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink outline-none ring-teal/25 placeholder:text-ink-soft/45 focus:border-teal/45 focus:ring-2"
             />
           </div>
-          <ul className="max-h-56 overflow-y-auto overscroll-contain p-1.5">
+          <ul
+            data-lenis-prevent
+            className="max-h-56 overflow-y-auto overscroll-contain p-1.5"
+          >
             {filtered.length === 0 ? (
               <li className="px-3 py-4 text-center text-sm text-ink-soft/60">
                 No match

@@ -119,6 +119,38 @@ export default function ScrollMotion() {
 
     const firstScreen = collect();
 
+    // Content added after the first pass (a filter result, a banner that
+    // appears when a category is picked) also matches the hidden-until-revealed
+    // CSS, so pick it up here or it would stay invisible.
+    const main = document.querySelector("main");
+    const mutations = main
+      ? new MutationObserver((records) => {
+          if (cancelled) return;
+          const vh = window.innerHeight || 1;
+          for (const record of records) {
+            record.addedNodes.forEach((node) => {
+              if (!(node instanceof HTMLElement)) return;
+              const found = [
+                ...(node.matches(SELECTOR) ? [node] : []),
+                ...Array.from(node.querySelectorAll<HTMLElement>(SELECTOR)),
+              ];
+              for (const el of found) {
+                if (el.classList.contains("page-cascade--in")) continue;
+                itemsRef.current.push(el);
+                if (el.getBoundingClientRect().top < vh * 0.94) {
+                  reveal(el, 0);
+                } else {
+                  observerRef.current?.observe(el);
+                }
+              }
+            });
+          }
+        })
+      : null;
+    if (main && mutations) {
+      mutations.observe(main, { childList: true, subtree: true });
+    }
+
     raf1 = requestAnimationFrame(() => {
       raf2 = requestAnimationFrame(() => {
         if (cancelled) return;
@@ -139,6 +171,7 @@ export default function ScrollMotion() {
 
     return () => {
       cancelled = true;
+      mutations?.disconnect();
       cancelAnimationFrame(raf1);
       cancelAnimationFrame(raf2);
       window.clearTimeout(safetyTimer);

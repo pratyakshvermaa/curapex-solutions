@@ -30,7 +30,7 @@ export default function ArticleJsonLd({ article, url }: ArticleJsonLdProps) {
         url: COMPANY.siteUrl,
         logo: {
           "@type": "ImageObject",
-          url: `${COMPANY.siteUrl}/images/brand/curapex-logo-network.png`,
+          url: `${COMPANY.siteUrl}/icon.png`,
         },
       },
       mainEntityOfPage: {
