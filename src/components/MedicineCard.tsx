@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Medicine } from "@/types/medicine";
-import { snippet } from "@/lib/medicines";
+import { snippet } from "@/lib/medicine-text";
 import { dosageGlyph, toneForCategory } from "@/lib/categoryStyle";
 
 type MedicineCardProps = {
