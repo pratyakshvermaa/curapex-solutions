@@ -41,6 +41,43 @@ def norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
+def form_from_text(blob: str) -> str | None:
+    # Non-medicine and less common forms, checked first so a "surgical mesh"
+    # or "nasal spray" isn't filed under Tablets or Syrups.
+    if re.search(
+        r"\b(mesh|sutures?|surgical|gloves?|catheter|stapler|bandage|dressing|cannula|test kit|"
+        r"oximeter|thermometer|mask|burs|instruments?|pouch|ppe|machine|syringes?|hemostatic|"
+        r"orthodontic|glue)\b",
+        blob,
+    ):
+        return "Surgical Products"
+    if "inhaler" not in blob and re.search(r"\b(spray|nebuli[sz]er)\b", blob):
+        return "Sprays"
+    if re.search(r"\b(powder|sachet|granules)\b", blob) and "inject" not in blob:
+        return "Powders"
+    if re.search(r"\b(shampoo|serum|foam|face ?wash|topical|scalp|soap)\b", blob) or (
+        "solution" in blob and re.search(r"\b(minoxidil|hair)\b", blob)
+    ):
+        return "Creams"
+    if "jelly" in blob:
+        return "Oral Jelly"
+    if "inhaler" in blob or "rotacap" in blob:
+        return "Inhalers"
+    if any(x in blob for x in ("eye drop", "ophthalmic")):
+        return "Eye Drops"
+    if any(x in blob for x in ("syrup", "suspension", "solution")) and "inject" not in blob:
+        return "Syrups"
+    if re.search(r"\b(cream|gel|ointment|lotion)\b", blob):
+        return "Creams"
+    if any(x in blob for x in ("capsule", "softgel")) or re.search(r"\bcaps?\b", blob):
+        return "Capsules"
+    if re.search(r"\b(injections?|inj|vials?|ampoules?|kwikpen|pen|infusion|lyophili[sz]ed)\b", blob):
+        return "Injections"
+    if re.search(r"\b(tablets?|tabs?|pills?)\b", blob):
+        return "Tablets"
+    return None
+
+
 def dosage_subcategory(m: dict) -> str:
     """Keep/repair dosage-form subcategory."""
     existing = (m.get("category") or "").strip()
@@ -58,31 +95,38 @@ def dosage_subcategory(m: dict) -> str:
     if existing in dosage_forms and existing != "Pharmaceutical Medicines":
         return existing
 
+    name = (m.get("name") or "").lower()
     blob = " ".join(
         [
-            m.get("name") or "",
+            name,
             m.get("dosageForm") or "",
             m.get("packaging") or "",
         ]
     ).lower()
 
-    if "jelly" in blob:
-        return "Oral Jelly"
-    if "inhaler" in blob:
-        return "Inhalers"
-    if any(x in blob for x in ("eye drop", "ophthalmic", " ophthalmic")):
-        return "Eye Drops"
-    if any(x in blob for x in ("syrup", "suspension", "solution")) and "inject" not in blob:
-        return "Syrups"
-    if any(x in blob for x in ("cream", "gel", "ointment", "lotion")):
-        return "Creams"
-    if any(x in blob for x in ("capsule", "softgel")):
-        return "Capsules"
-    if any(x in blob for x in ("injection", "inj", "vial", "ampoule", "kwikpen", "pen")):
-        return "Injections"
-    if "tablet" in blob or re.search(r"\btab\b", blob):
-        return "Tablets"
-    return existing if existing else "Tablets"
+    # The product name is the most reliable signal; supplier "Form" fields are
+    # sometimes wrong (dental burs listed as a syrup), so they come second.
+    for text in (name, blob):
+        form = form_from_text(text)
+        if form:
+            return form
+    if existing:
+        return existing
+    # Last resort: the category the supplier listed the product under.
+    hint = " ".join(m.get("sourceCategories") or []).lower()
+    for word, form in (
+        ("surgical", "Surgical Products"),
+        ("inhaler", "Inhalers"),
+        ("eye drop", "Eye Drops"),
+        ("syrup", "Syrups"),
+        ("cream", "Creams"),
+        ("ointment", "Creams"),
+        ("capsule", "Capsules"),
+        ("injection", "Injections"),
+    ):
+        if word in hint:
+            return form
+    return "Tablets"
 
 
 # Keyword rules: first match wins (order matters — more specific first)
@@ -206,6 +250,7 @@ RULES: list[tuple[str, list[str]]] = [
         "Antiviral",
         [
             "sofosbuvir", "ledipasvir", "daclatasvir", "entecavir", "acyclovir",
+            "valganciclovir", "ganciclovir", "valgan",
             "hepcinat", "ledifos", "antiviral", "hepatitis",
         ],
     ),
@@ -247,7 +292,41 @@ RULES: list[tuple[str, list[str]]] = [
 OVERRIDES = {
     "25mg-tafnat-tenofovir-alafenamide-tablet-152588": "Antiviral",
     "300mg-tenof-tenofovir-tablet-149797": "Antiviral",
+    # Kept where they were filed before keywords switched to whole-word matching.
+    "50mg-enclomisign-enclomiphene-tablets-145233": "Fertility",
+    "finast-5mg-tablet-232630": "Steroids",
 }
+
+
+# Supplier category names (mymedstores.com) that map cleanly onto ours.
+SOURCE_CATEGORY_PARENTS = {
+    norm(k): v
+    for keys, v in [
+        (["Anti Cancer Injections", "Anti Cancer Medicines", "Anti Cancer Drugs", "Anti Cancer",
+          "Oncology Medicine", "Anti Cancer Medicine", "Oncology Drugs", "Anti Cancer Drug",
+          "Anti Cancer Tablet And Injection", "Cancer Drug", "Ancology Product"], "Anti Cancer"),
+        (["Anti Hiv Medicine", "Anti Hiv Drugs", "Anti Hiv Tablets"], "HIV Drugs"),
+        (["Erectile Dysfunction Drugs", "Erectile Dysfunction Medicine"], "ED Medicines"),
+        (["Steroids And Hormones Medicines", "Steriod", "Steroids"], "Steroids"),
+        (["Anti Diabetic Medicines"], "Anti Diabetics"),
+        (["Anti Hypertensive Medicines"], "Antihypertensive"),
+        (["Cardiac Drugs"], "Cardiac"),
+        (["Antibiotic Injections", "Anti Biotic And Anti Bacterial Drugs", "Antibiotics",
+          "Antibiotic Medicines"], "Antibiotics"),
+        (["Skin Care", "Skin Cream", "Skin Care Ointment And Drugs", "Pharmaceutical Cream"], "Skin Care"),
+        (["Weight Loss Medicines"], "Weight Loss"),
+        (["Anti Malarial Medicines"], "Anti Parasitic"),
+        (["Anti Depressants"], "Anti Anxiety"),
+        (["Covid Care", "COVID 19 Products"], "Antiviral"),
+        (["Womens Health"], "Fertility"),
+    ]
+    for k in keys
+}
+
+
+def has_kw(kw: str, text: str) -> bool:
+    # Whole words only: "soma" (Pain O Soma) must not match "somatropin".
+    return f" {norm(kw)} " in f" {text} "
 
 
 def classify_parent(m: dict) -> str:
@@ -276,11 +355,20 @@ def classify_parent(m: dict) -> str:
             ]
         )
     )
-    for text in (core, blob):
-        for parent, keywords in RULES:
-            for kw in keywords:
-                if norm(kw) in text:
-                    return parent
+    for parent, keywords in RULES:
+        for kw in keywords:
+            if has_kw(kw, core):
+                return parent
+    # The supplier's own category is a better hint than keywords buried in a
+    # long description, so try it before the description.
+    for source_cat in m.get("sourceCategories") or []:
+        parent = SOURCE_CATEGORY_PARENTS.get(norm(source_cat))
+        if parent:
+            return parent
+    for parent, keywords in RULES:
+        for kw in keywords:
+            if has_kw(kw, blob):
+                return parent
     return "General Medicines"
 
 

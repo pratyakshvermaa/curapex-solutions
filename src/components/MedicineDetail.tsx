@@ -8,7 +8,7 @@ import {
 } from "@/lib/categoryStyle";
 import { getPrimaryInsightForCategory } from "@/lib/insights";
 import { formatUsd, inrToUsd, parseUnitPrice } from "@/lib/price";
-import { descriptionParagraphs, presentFields } from "@/lib/medicines";
+import { descriptionParagraphs, presentFields } from "@/lib/medicine-text";
 import EnquireButton from "./EnquireButton";
 import ProductGallery from "./ProductGallery";
 import SpecsPanel from "./SpecsPanel";
