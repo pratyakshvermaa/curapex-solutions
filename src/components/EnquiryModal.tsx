@@ -648,9 +648,21 @@ export default function EnquiryModal({
     e.preventDefault();
     if (!validateForm()) return;
 
-    const username = getContact().telegram;
+    const { telegram: username, telegramUrl } = getContact();
     if (!username) {
-      setError("Telegram username is not configured. Please try again later.");
+      if (!telegramUrl) {
+        setError("Telegram is not configured. Please try again later.");
+        return;
+      }
+      // No username: open the chat by phone number (Telegram drops ?text= here).
+      const draft = buildMessage();
+      setChannel("telegram");
+      setRedirectUrl(telegramUrl);
+      setChatUrl(telegramUrl);
+      setEnquiryText(draft);
+      setSubmitted(true);
+      copyText(draft);
+      window.setTimeout(() => window.location.assign(telegramUrl), 120);
       return;
     }
 
