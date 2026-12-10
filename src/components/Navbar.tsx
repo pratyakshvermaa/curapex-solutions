@@ -109,7 +109,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-teal-mist/92 backdrop-blur-md">
-      <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-2 px-5 py-2.5 md:gap-3 md:px-8 md:py-3">
+      <div className="mx-auto grid max-w-none grid-cols-[1fr_auto_1fr] items-center gap-2 px-5 py-2.5 md:gap-3 md:px-8 lg:px-12 2xl:px-16 md:py-3">
         <Link
           href="/"
           className="nav-bounce group flex min-w-0 shrink-0 items-center gap-2 justify-self-start"

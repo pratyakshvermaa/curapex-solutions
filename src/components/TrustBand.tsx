@@ -10,7 +10,7 @@ export default function TrustBand() {
       data-scroll
       className="border-y border-line/80 bg-gradient-to-b from-surface/50 to-teal-mist/30"
     >
-      <div className="mx-auto max-w-6xl px-5 py-10 md:px-8 md:py-12">
+      <div className="mx-auto max-w-none px-5 py-10 md:px-8 lg:px-12 2xl:px-16 md:py-12">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <p className="text-xs uppercase tracking-[0.18em] text-sage">

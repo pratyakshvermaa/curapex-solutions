@@ -46,7 +46,7 @@ export default function CatalogPage({ searchParams }: CatalogPageProps) {
       : "All";
 
   return (
-    <div className="catalog-page mx-auto max-w-6xl px-5 py-8 md:px-8 md:py-10">
+    <div className="catalog-page mx-auto max-w-none px-5 py-8 md:px-8 lg:px-12 2xl:px-16 md:py-10">
       <header data-scroll className="catalog-hero max-w-3xl">
         <p className="text-xs uppercase tracking-[0.2em] text-sage">Catalog</p>
         <h1 className="mt-1.5 font-display text-4xl leading-[1.1] text-ink md:text-5xl text-balance">

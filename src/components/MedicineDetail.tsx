@@ -31,7 +31,7 @@ export default function MedicineDetail({ medicine }: { medicine: Medicine }) {
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-8 md:px-8 md:py-12">
+    <div className="mx-auto max-w-none px-5 py-8 md:px-8 lg:px-12 2xl:px-16 md:py-12">
       <nav
         data-scroll
         className="flex flex-wrap items-center gap-1.5 text-sm text-ink-soft/70"

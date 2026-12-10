@@ -92,7 +92,7 @@ export default async function AboutPage() {
   const { average, count } = await getReviewStats();
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
+    <div className="mx-auto max-w-none px-5 py-12 md:px-8 lg:px-12 2xl:px-16 md:py-16">
       {/* Intro */}
       <header
         data-scroll

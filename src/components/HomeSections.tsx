@@ -25,7 +25,7 @@ export default function HomeSections({
     <>
       <section
         id="categories"
-        className="relative mx-auto max-w-6xl scroll-mt-24 px-5 py-14 md:px-8 md:py-16"
+        className="relative mx-auto max-w-none scroll-mt-24 px-5 py-14 md:px-8 lg:px-12 2xl:px-16 md:py-16"
       >
         <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
@@ -93,7 +93,7 @@ export default function HomeSections({
       </section>
 
       <section className="border-y border-line bg-surface/35 py-14 md:py-16">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto max-w-none px-5 md:px-8 lg:px-12 2xl:px-16">
           <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-xl">
               <div className="flex items-start gap-3">
@@ -139,7 +139,7 @@ export default function HomeSections({
 
       <section
         data-scroll
-        className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-14"
+        className="mx-auto max-w-none px-5 py-12 md:px-8 lg:px-12 2xl:px-16 md:py-14"
       >
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">

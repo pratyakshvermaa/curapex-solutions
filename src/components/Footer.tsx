@@ -25,7 +25,7 @@ export default function Footer() {
         aria-hidden
       />
 
-      <div className="relative mx-auto max-w-6xl px-5 py-5 md:px-8 md:py-6">
+      <div className="relative mx-auto max-w-none px-5 py-5 md:px-8 lg:px-12 2xl:px-16 md:py-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-display text-3xl leading-none tracking-tight md:text-[2.15rem]">

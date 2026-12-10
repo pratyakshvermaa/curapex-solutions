@@ -30,7 +30,7 @@ export default function InsightsPage() {
     <div className="insights-page">
       <div className="insights-hero-plane" aria-hidden />
 
-      <div className="relative mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
+      <div className="relative mx-auto max-w-none px-5 py-12 md:px-8 lg:px-12 2xl:px-16 md:py-16">
         <header data-scroll data-scroll-hold className="max-w-3xl">
           <p className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-sage">
             <span className="insights-hero-dot" aria-hidden />
